@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>3D Scheduler Visualization</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body { margin: 0; background: #050505; color: white; font-family: sans-serif; overflow: hidden; }
+        #ui { position: absolute; top: 20px; left: 20px; z-index: 10; background: rgba(0,0,0,0.7); p: 15px; border-radius: 8px; border: 1px solid #444; }
+        button { background: #667eea; border: none; color: white; padding: 8px 12px; cursor: pointer; border-radius: 4px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h2>CPU Scheduler 3D</h2>
+        <p>Algorithm: <span id="algo-name">Round Robin</span></p>
+        <button onclick="changeAlgo()">Switch Algorithm</button>
+    </div>
+    <script>
+        // Basic Three.js Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Representing the CPU Core
+        const coreGeo = new THREE.BoxGeometry(2, 2, 2);
+        const coreMat = new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true });
+        const cpuCore = new THREE.Mesh(coreGeo, coreMat);
+        scene.add(cpuCore);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            cpuCore.rotation.y += 0.01; // Spin the "CPU"
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        function changeAlgo() {
+            alert("This is where we'll trigger your SRTN or RR logic!");
+        }
+    </script>
+</body>
+</html>
